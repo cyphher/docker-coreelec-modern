@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-24T15:53:15Z",
-  "docker": "29.10.0",
+  "checked_at": "2026-11-25T15:36:27Z",
+  "docker": "29.10.1",
   "compose": "v5.8.0",
   "buildx": "v0.39.1",
   "result": "pass",
@@ -8,7 +8,7 @@
     {
       "status": "PASS",
       "name": "latest-versions",
-      "detail": "Docker 29.10.0, Compose v5.8.0, Buildx v0.39.1"
+      "detail": "Docker 29.10.1, Compose v5.8.0, Buildx v0.39.1"
     },
     {
       "status": "PASS",
