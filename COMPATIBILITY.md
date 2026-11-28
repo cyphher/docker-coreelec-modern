@@ -16,8 +16,19 @@
 | 2026-11-07 | 29.9.3 | v5.7.0 | v0.38.2 | pass (2026-11-04 to 2026-11-06) | Security and bug-fix release, nothing breaking; no new CoreELEC release; see below | (see 2026-10-16) |
 | 2026-11-14 | 29.9.3 | v5.7.1 | v0.39.0 | pass (2026-11-07 to 2026-11-13) | Compose and Buildx bug-fix/feature releases, nothing breaking; CoreELEC 22.0-Piers_rc2 checked; see below | (see 2026-10-16) |
 | 2026-11-21 | 29.10.0 | v5.8.0 | v0.39.1 | pass (2026-11-16 to 2026-11-20) | Minor Docker release, nothing breaking for the script; local insecure registries may need a `daemon.json` change; no new CoreELEC release; see below | (see 2026-10-16) |
+| 2026-11-28 | 29.10.1 | v5.8.1 | v0.39.1 | pass (2026-11-21 to 2026-11-27) | Security and bug-fix release, nothing breaking; no new CoreELEC release; see below | (see 2026-10-16) |
 
 ## Notes per review
+
+### 2026-11-28: Docker 29.10.1, Compose v5.8.1
+
+- Read from the release notes in the docker/docs repository and the git history of the tags (the docs website, the GitHub release pages and the CoreELEC announcements could not be read in this run).
+- Docker 29.10.1 (2026-11-24) is a security and bug-fix release: unbounded reads when parsing user, group and ID-mapping files (CVE-2026-135844), and a container process making a read-only bind mount writable during `docker cp` into that container (CVE-2026-135124). Further: BuildKit v0.35.1, a fix for builds failing with "invalid Read on closed Body", a default AppArmor profile fix for hosts with `kernel.apparmor_restrict_unprivileged_unconfined=1` (CoreELEC does not use AppArmor), and two network fixes (`docker network rm` with stale endpoints, a Swarm endpoint race).
+- Nothing touches the `daemon.json` keys the script writes, `dockerd --validate`, the minimum API version, cgroup v1, old kernels, storage drivers, the containerd image store, iptables/nftables, systemd `Type=notify` or the tarball contents (daily check: all expected binaries present, configuration accepted with and without `MIN_API_VERSION`). The deprecations list has no new entries.
+- Compose v5.8.1 (2026-11-27): `pre_stop` hooks now run as part of the plan before a container is stopped, a container is stopped once per plan, option validation lists every accepted value, `up --wait` waits for every replica, the jobs extension is treated as unsupported on engines without HTTP/2, plus `watch`, model and OCI-cache fixes. The release build and asset names are unchanged (only a new nightly-build workflow was added; daily check: `docker-compose-linux-aarch64` and `.sha256` present). The script does not use Compose to start containers.
+- Buildx is unchanged at v0.39.1 (reviewed 2026-11-21).
+- CoreELEC: no release since 22.0-Piers_rc2 (checked with the git tags of CoreELEC/CoreELEC), so no change to the Kodi Docker add-on or the userspace architecture.
+- No code change needed. This review builds on the 2026-11-21 review, which was not yet merged.
 
 ### 2026-11-21: Docker 29.10.0, Compose v5.8.0, Buildx v0.39.1
 
