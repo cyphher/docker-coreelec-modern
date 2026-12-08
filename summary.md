@@ -1,6 +1,6 @@
 ## Upstream check: pass
 
-Docker `29.10.1` · Compose `v5.8.1` · Buildx `v0.39.1` · 2026-12-07 16:59 UTC
+Docker `29.10.1` · Compose `v5.8.1` · Buildx `v0.39.1` · 2026-12-08 16:43 UTC
 
 | | Check | Detail |
 | --- | --- | --- |
