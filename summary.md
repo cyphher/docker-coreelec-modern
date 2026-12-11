@@ -1,10 +1,10 @@
 ## Upstream check: pass
 
-Docker `29.10.1` · Compose `v5.8.1` · Buildx `v0.39.1` · 2026-12-10 20:53 UTC
+Docker `29.10.2` · Compose `v5.8.1` · Buildx `v0.39.1` · 2026-12-11 21:58 UTC
 
 | | Check | Detail |
 | --- | --- | --- |
-| ✅ | latest-versions | Docker 29.10.1, Compose v5.8.1, Buildx v0.39.1 |
+| ✅ | latest-versions | Docker 29.10.2, Compose v5.8.1, Buildx v0.39.1 |
 | ✅ | aarch64-tarball | all expected binaries present |
 | ✅ | config-default | configuration OK |
 | ✅ | config-min-api-version | configuration OK |
