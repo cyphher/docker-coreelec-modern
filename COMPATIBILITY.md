@@ -17,8 +17,19 @@
 | 2026-11-14 | 29.9.3 | v5.7.1 | v0.39.0 | pass (2026-11-07 to 2026-11-13) | Compose and Buildx bug-fix/feature releases, nothing breaking; CoreELEC 22.0-Piers_rc2 checked; see below | (see 2026-10-16) |
 | 2026-11-21 | 29.10.0 | v5.8.0 | v0.39.1 | pass (2026-11-16 to 2026-11-20) | Minor Docker release, nothing breaking for the script; local insecure registries may need a `daemon.json` change; no new CoreELEC release; see below | (see 2026-10-16) |
 | 2026-11-28 | 29.10.1 | v5.8.1 | v0.39.1 | pass (2026-11-21 to 2026-11-27) | Security and bug-fix release, nothing breaking; no new CoreELEC release; see below | (see 2026-10-16) |
+| 2026-12-12 | 29.10.2 | v5.8.1 | v0.39.1 | pass (2026-11-28 to 2026-12-11) | Security and bug-fix release, nothing breaking; no new CoreELEC release; see below | (see 2026-10-16) |
 
 ## Notes per review
+
+### 2026-12-12: Docker 29.10.2
+
+- Read from the release notes and the vendored deprecations page in the docker/docs repository (the docs website and the CoreELEC announcements could not be read in this run).
+- Docker 29.10.2 (2026-12-10) is a security and bug-fix release: Go 1.27.5, `golang.org/x/crypto` v0.60.0 (SSH certificate validation), `golang.org/x/net` v0.64.0 (CPU exhaustion on Unicode hostnames, CVE-2026-97044, and on HTTP/2 trailers, CVE-2026-97047), gRPC v1.85.1, BuildKit v0.35.2 with nine security fixes (writes outside the state directory, daemon crashes, Git cache poisoning and tag-signature checks), a Windows-only junction fix (CVE-2026-115540), containerd v2.4.3 in the static tarball (was 2.4.2), RootlessKit v3.4.0, and CLI fixes for error reporting on failed connection upgrades and canceled streaming requests.
+- The Docker CLI now uses hybrid post-quantum TLS key exchange by default for its own TLS connections (to a remote daemon over TCP+TLS or to registries through the CLI). The script talks to the local daemon over the Unix socket, so it is not affected. A very old TLS proxy that cannot handle the larger handshake could fail; that is for the proxy to fix.
+- Nothing touches the `daemon.json` keys the script writes, `dockerd --validate`, the minimum API version, cgroup v1, old kernels, storage drivers, the containerd image store, iptables/nftables, systemd `Type=notify` or the tarball contents (daily check: all expected binaries present, configuration accepted with and without `MIN_API_VERSION`). The deprecations list has no new entries.
+- Compose v5.8.1 and Buildx v0.39.1 are unchanged (reviewed 2026-11-28 and 2026-11-21).
+- CoreELEC: no release since 22.0-Piers_rc2 (checked with the git tags of CoreELEC/CoreELEC), so no change to the Kodi Docker add-on or the userspace architecture.
+- No code change needed.
 
 ### 2026-11-28: Docker 29.10.1, Compose v5.8.1
 
